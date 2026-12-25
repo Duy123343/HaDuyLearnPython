@@ -72,7 +72,7 @@ def main() -> None:
     diem_moi_list = nhap_danh_sach_diem()
     danh_sach_sv.append(
         {
-            "ma": f"SV0{len(danh_sach_sv) + 1:02d}",
+            "ma": f"SV{len(danh_sach_sv) + 1:02d}",
             "ten": "Duy",
             "diem": diem_moi_list,
         }
