@@ -13,6 +13,13 @@ def xep_loai(diem_tb: float) -> str:
         return "Trung bình"
     return "Yếu"
 
+def nhap_ten_sinh_vien() -> str: 
+    while True: 
+        ten = input("Nhập tên sinh viên mới: ").strip() 
+        if ten: 
+            return ten 
+        print("Tên không được để trống.")
+
 def nhap_danh_sach_diem() -> list[float]:
     while True:
         raw = input("Nhập các điểm (0-10, cách nhau bằng dấu phẩy): ").strip()
@@ -50,9 +57,11 @@ def xay_dung_bang_diem(danh_sach_sv: list[dict]) -> pd.DataFrame:
     rows = []
     for sv in danh_sach_sv:
         arr = np.asarray(sv["diem"], dtype=float)
-        tb = 0.0 if arr.size == 0 else float(np.mean(arr))
+        if arr.size == 0: 
+            tb_lam_tron = np.nan 
+        else: 
+            tb_lam_tron = round(float(np.mean(arr)), 2)
 
-        tb_lam_tron = round(tb, 2)
         rows.append(
             {
                 "ma": sv["ma"],
@@ -69,11 +78,12 @@ def main() -> None:
         {"ma": "SV02", "ten": "Bình", "diem": [7.5, 7.0, 8.5]},
     ]
 
+    ten_moi = nhap_ten_sinh_vien()
     diem_moi_list = nhap_danh_sach_diem()
     danh_sach_sv.append(
         {
             "ma": f"SV{len(danh_sach_sv) + 1:02d}",
-            "ten": "Duy",
+            "ten": ten_moi,
             "diem": diem_moi_list,
         }
     )
