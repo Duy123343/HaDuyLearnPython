@@ -2,8 +2,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-
 def xep_loai(diem_tb: float) -> str:
+    if diem_tb is None or np.isnan(diem_tb): 
+        return "Chưa có điểm"
     if diem_tb >= 8.5:
         return "Giỏi"
     if diem_tb >= 7.0:
@@ -11,7 +12,6 @@ def xep_loai(diem_tb: float) -> str:
     if diem_tb >= 5.0:
         return "Trung bình"
     return "Yếu"
-
 
 def nhap_danh_sach_diem() -> list[float]:
     while True:
@@ -46,23 +46,22 @@ def nhap_danh_sach_diem() -> list[float]:
         if hop_le:
             return diem_list
 
-
 def xay_dung_bang_diem(danh_sach_sv: list[dict]) -> pd.DataFrame:
     rows = []
     for sv in danh_sach_sv:
         arr = np.asarray(sv["diem"], dtype=float)
         tb = 0.0 if arr.size == 0 else float(np.mean(arr))
 
+        tb_lam_tron = round(tb, 2)
         rows.append(
             {
                 "ma": sv["ma"],
                 "ten": sv["ten"],
-                "diem_tb": round(tb, 2),
-                "xep_loai": xep_loai(tb),
+                "diem_tb": tb_lam_tron,
+                "xep_loai": xep_loai(tb_lam_tron),
             }
         )
     return pd.DataFrame(rows, columns=["ma", "ten", "diem_tb", "xep_loai"])
-
 
 def main() -> None:
     danh_sach_sv = [
@@ -73,7 +72,7 @@ def main() -> None:
     diem_moi_list = nhap_danh_sach_diem()
     danh_sach_sv.append(
         {
-            "ma": f"SV0{len(danh_sach_sv) + 1}",
+            "ma": f"SV0{len(danh_sach_sv) + 1:02d}",
             "ten": "Duy",
             "diem": diem_moi_list,
         }
